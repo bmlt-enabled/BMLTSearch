@@ -1,6 +1,6 @@
 import { CapacitorHttp } from '@capacitor/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { serviceBodyHasOwnMeetings, nearestMeetings, meetingsWithinRadius, meetingsByIds, AGGREGATOR_ROOT } from '$lib/api/bmlt';
+import { serviceBodyHasOwnMeetings, nearestMeetings, meetingsWithinRadius, meetingsByIds, AGGREGATOR_ROOT } from '#lib/api/bmlt';
 
 // `Capacitor` is needed because http.ts reaches native.ts for the platform (the
 // custom User-Agent). `false` keeps these tests in web mode.

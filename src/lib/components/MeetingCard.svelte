@@ -1,12 +1,12 @@
 <script lang="ts">
   import { Cloud, MapPin, Phone, Share2 } from '@lucide/svelte';
-  import { t } from '$lib/i18n/index.svelte';
-  import { addressLines, hasCoordinates, tidyDelimiter } from '$lib/meetings/address';
-  import { hasDirections, kindBadgeTone, kindLabelKey } from '$lib/meetings/kind';
-  import { WEEKDAY_COLORS, WEEKDAY_KEYS, weekdayOf } from '$lib/meetings/list';
-  import { sharePayload } from '$lib/meetings/share';
-  import { canShare, dial, openDirections, openExternal, share } from '$lib/native';
-  import type { Meeting } from '$lib/types';
+  import { t } from '#lib/i18n/index.svelte';
+  import { addressLines, hasCoordinates, tidyDelimiter } from '#lib/meetings/address';
+  import { hasDirections, kindBadgeTone, kindLabelKey } from '#lib/meetings/kind';
+  import { WEEKDAY_COLORS, WEEKDAY_KEYS, weekdayOf } from '#lib/meetings/list';
+  import { sharePayload } from '#lib/meetings/share';
+  import { canShare, dial, openDirections, openExternal, share } from '#lib/native';
+  import type { Meeting } from '#lib/types';
 
   interface Props {
     meeting: Meeting;

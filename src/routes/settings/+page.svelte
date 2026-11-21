@@ -1,10 +1,10 @@
 <script lang="ts">
-  import AppBar from '$lib/components/AppBar.svelte';
-  import RangeSlider from '$lib/components/RangeSlider.svelte';
-  import Select from '$lib/components/Select.svelte';
-  import { i18n, LOCALES, t, type LocaleCode } from '$lib/i18n/index.svelte';
-  import { MAX_SEARCH_RANGE, MIN_SEARCH_RANGE, settings } from '$lib/stores/settings.svelte';
-  import { drawer } from '$lib/stores/ui.svelte';
+  import AppBar from '#lib/components/AppBar.svelte';
+  import RangeSlider from '#lib/components/RangeSlider.svelte';
+  import Select from '#lib/components/Select.svelte';
+  import { i18n, LOCALES, t, type LocaleCode } from '#lib/i18n/index.svelte';
+  import { MAX_SEARCH_RANGE, MIN_SEARCH_RANGE, settings } from '#lib/stores/settings.svelte';
+  import { drawer } from '#lib/stores/ui.svelte';
 
   const languageOptions = $derived(LOCALES.map((locale) => ({ value: locale.code, label: t(locale.labelKey) })));
 

@@ -3,16 +3,16 @@
   import { pushState } from '$app/navigation';
   import { page } from '$app/state';
   import { ChevronRight, Search, X } from '@lucide/svelte';
-  import { meetingsByServiceBody, aggregatorServiceBodies } from '$lib/api/bmlt';
-  import AppBar from '$lib/components/AppBar.svelte';
-  import ErrorState from '$lib/components/ErrorState.svelte';
-  import MeetingList from '$lib/components/MeetingList.svelte';
-  import ServiceBodyTree from '$lib/components/ServiceBodyTree.svelte';
-  import { t } from '$lib/i18n/index.svelte';
-  import { buildServiceBodyTree, SEARCH_LIMIT, searchServiceBodies } from '$lib/serviceBodies';
-  import { loading } from '$lib/stores/loading.svelte';
-  import { drawer } from '$lib/stores/ui.svelte';
-  import type { RawMeeting, ServiceBodyNode } from '$lib/types';
+  import { meetingsByServiceBody, aggregatorServiceBodies } from '#lib/api/bmlt';
+  import AppBar from '#lib/components/AppBar.svelte';
+  import ErrorState from '#lib/components/ErrorState.svelte';
+  import MeetingList from '#lib/components/MeetingList.svelte';
+  import ServiceBodyTree from '#lib/components/ServiceBodyTree.svelte';
+  import { t } from '#lib/i18n/index.svelte';
+  import { buildServiceBodyTree, SEARCH_LIMIT, searchServiceBodies } from '#lib/serviceBodies';
+  import { loading } from '#lib/stores/loading.svelte';
+  import { drawer } from '#lib/stores/ui.svelte';
+  import type { RawMeeting, ServiceBodyNode } from '#lib/types';
 
   let tree = $state<ServiceBodyNode[]>([]);
   let meetings = $state<RawMeeting[]>([]);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { APP_STORE_URL, PLAY_STORE_URL, promoUrl, WEB_URL } from '$lib/promo';
+import { APP_STORE_URL, PLAY_STORE_URL, promoUrl, WEB_URL } from '#lib/promo';
 
 /*
   NA Meetings Near Me is offered on every launch and every location search, and

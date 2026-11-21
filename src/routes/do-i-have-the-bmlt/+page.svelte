@@ -1,16 +1,16 @@
 <script lang="ts">
   import { Users, Globe, Smile } from '@lucide/svelte';
   import { onMount } from 'svelte';
-  import { singleNearestMeeting, aggregatorServiceBodies } from '$lib/api/bmlt';
-  import AppBar from '$lib/components/AppBar.svelte';
-  import ErrorState from '$lib/components/ErrorState.svelte';
-  import Spinner from '$lib/components/Spinner.svelte';
-  import { t } from '$lib/i18n/index.svelte';
-  import { LocationError, resolveSearchOrigin } from '$lib/location';
-  import { openExternal } from '$lib/native';
-  import { serviceBodyNames } from '$lib/serviceBodies';
-  import { loading } from '$lib/stores/loading.svelte';
-  import { drawer } from '$lib/stores/ui.svelte';
+  import { singleNearestMeeting, aggregatorServiceBodies } from '#lib/api/bmlt';
+  import AppBar from '#lib/components/AppBar.svelte';
+  import ErrorState from '#lib/components/ErrorState.svelte';
+  import Spinner from '#lib/components/Spinner.svelte';
+  import { t } from '#lib/i18n/index.svelte';
+  import { LocationError, resolveSearchOrigin } from '#lib/location';
+  import { openExternal } from '#lib/native';
+  import { serviceBodyNames } from '#lib/serviceBodies';
+  import { loading } from '#lib/stores/loading.svelte';
+  import { drawer } from '#lib/stores/ui.svelte';
 
   /**
    * "Is the BMLT used where I am?" answered by distance to the nearest listed

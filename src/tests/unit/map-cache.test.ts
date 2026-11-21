@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { forgetMap, recallArea, recallPin, rememberArea, rememberPin } from '$lib/meetings/map-cache';
-import type { RawMeeting } from '$lib/types';
+import { forgetMap, recallArea, recallPin, rememberArea, rememberPin } from '#lib/meetings/map-cache';
+import type { RawMeeting } from '#lib/types';
 
 /*
   Reopening the map, or tapping a pin again, must not download the same answer

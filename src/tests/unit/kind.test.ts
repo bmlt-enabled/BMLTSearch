@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatKeys, hasDirections, kindBadgeTone, kindLabelKey, meetingKind } from '$lib/meetings/kind';
+import { formatKeys, hasDirections, kindBadgeTone, kindLabelKey, meetingKind } from '#lib/meetings/kind';
 
 describe('formatKeys', () => {
   it('splits, trims, and upper-cases', () => {

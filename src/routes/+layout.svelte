@@ -2,14 +2,14 @@
   import '../app.css';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
-  import BottomNav from '$lib/components/BottomNav.svelte';
-  import LoadingOverlay from '$lib/components/LoadingOverlay.svelte';
-  import NavDrawer from '$lib/components/NavDrawer.svelte';
-  import { i18n } from '$lib/i18n/index.svelte';
-  import { initNativeShell, isNative } from '$lib/native';
-  import { registerPWA } from '$lib/pwa';
-  import { settings } from '$lib/stores/settings.svelte';
-  import { drawer } from '$lib/stores/ui.svelte';
+  import BottomNav from '#lib/components/BottomNav.svelte';
+  import LoadingOverlay from '#lib/components/LoadingOverlay.svelte';
+  import NavDrawer from '#lib/components/NavDrawer.svelte';
+  import { i18n } from '#lib/i18n/index.svelte';
+  import { initNativeShell, isNative } from '#lib/native';
+  import { registerPWA } from '#lib/pwa';
+  import { settings } from '#lib/stores/settings.svelte';
+  import { drawer } from '#lib/stores/ui.svelte';
 
   let { children } = $props();
 

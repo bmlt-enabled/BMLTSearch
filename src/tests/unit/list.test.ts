@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_DAYS, decorateMeetings, explodeFormats, filterMeetings, groupByDay, isToday, sortMeetings, weekdayOf } from '$lib/meetings/list';
-import type { RawMeeting } from '$lib/types';
+import { ALL_DAYS, decorateMeetings, explodeFormats, filterMeetings, groupByDay, isToday, sortMeetings, weekdayOf } from '#lib/meetings/list';
+import type { RawMeeting } from '#lib/types';
 
 function meeting(overrides: Partial<RawMeeting> = {}): RawMeeting {
   return {

@@ -1,6 +1,6 @@
 import { CapacitorHttp } from '@capacitor/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { BmltError, getJsonArray, query, userAgent } from '$lib/api/http';
+import { BmltError, getJsonArray, query, userAgent } from '#lib/api/http';
 
 // `Capacitor` is needed because http.ts reaches native.ts for the platform (the
 // custom User-Agent). `false` keeps these tests in web mode, where the header is

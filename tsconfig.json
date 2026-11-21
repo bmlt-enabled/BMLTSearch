@@ -1,20 +1,31 @@
 {
-  "extends": "./.svelte-kit/tsconfig.json",
+  // SvelteKit 3: extend the generated base through the $app/tsconfig alias (it
+  // still resolves to ./.svelte-kit/tsconfig.json). The base now supplies
+  // moduleResolution: bundler, verbatimModuleSyntax and isolatedModules.
+  "extends": "$app/tsconfig",
   "compilerOptions": {
-    "rewriteRelativeImportExtensions": true,
-    "allowJs": true,
-    "checkJs": true,
-    "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "sourceMap": true,
     "strict": true,
-    "moduleResolution": "bundler"
-  }
-  // Path aliases are handled by https://svelte.dev/docs/kit/configuration#alias
-  // except $lib which is handled by https://svelte.dev/docs/kit/configuration#files
-  //
-  // To make changes to top-level options such as include and exclude, we recommend extending
-  // the generated config; see https://svelte.dev/docs/kit/configuration#typescript
+    // The library alias is a Node `#lib` subpath import declared in
+    // package.json's `imports` field — that is what Vite resolves at build time.
+    // Our imports are extensionless (`#lib/nav`), and TypeScript will not append
+    // an extension to an `imports`-subpath target, so it needs this `paths`
+    // mapping to resolve the same specifiers (paths resolution does try `.ts`).
+    // Relative to this file (repo root).
+    "paths": {
+      "#lib/*": ["./src/lib/*"]
+    },
+    // An explicit `types` disables automatic @types inclusion, which keeps
+    // svelte-check from pulling ambient declarations it does not need. google.maps
+    // is the ambient Maps namespace used in type positions; vitest/globals makes
+    // expect/describe/it global (test.globals is on).
+    "types": ["$app/types", "google.maps", "vitest/globals"]
+  },
+  // Scope the check to our own code. The SvelteKit 3 base config's `exclude`
+  // only covers node_modules and the service worker, so without an explicit
+  // `include` svelte-check walks the whole tree and type-checks the committed
+  // ios/, android/ and build/ artifacts. Route $types still resolve via the base.
+  "include": ["src", "vite.config.ts"]
 }

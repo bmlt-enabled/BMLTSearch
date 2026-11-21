@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { forgetNearest, recallNearest, rememberNearest } from '$lib/meetings/nearest-cache';
-import type { RawMeeting } from '$lib/types';
+import { forgetNearest, recallNearest, rememberNearest } from '#lib/meetings/nearest-cache';
+import type { RawMeeting } from '#lib/types';
 
 /*
   Reopening the Location Search page must not download the same answer again,

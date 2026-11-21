@@ -1,5 +1,5 @@
 import { beforeEach, describe as suite, expect, it, vi } from 'vitest';
-import type { SavedLocation } from '$lib/stores/settings.svelte';
+import type { SavedLocation } from '#lib/stores/settings.svelte';
 
 /*
   The address lookup behind "locate".
@@ -17,9 +17,9 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@capacitor/geolocation', () => ({ Geolocation: { getCurrentPosition: mocks.getCurrentPosition } }));
-vi.mock('$lib/api/geocode', () => ({ reverseGeocode: mocks.reverseGeocode }));
-vi.mock('$lib/i18n/index.svelte', () => ({ i18n: { locale: 'en' } }));
-vi.mock('$lib/stores/settings.svelte', () => ({
+vi.mock('#lib/api/geocode', () => ({ reverseGeocode: mocks.reverseGeocode }));
+vi.mock('#lib/i18n/index.svelte', () => ({ i18n: { locale: 'en' } }));
+vi.mock('#lib/stores/settings.svelte', () => ({
   settings: {
     get location() {
       return mocks.location;
@@ -33,7 +33,7 @@ vi.mock('$lib/stores/settings.svelte', () => ({
   }
 }));
 
-const { describe, resetDescribe, resolveSearchOrigin } = await import('$lib/location');
+const { describe, resetDescribe, resolveSearchOrigin } = await import('#lib/location');
 
 const CORK = { lat: 51.8655, lng: -8.4613 };
 /** About 11 m north of CORK: the same place, as a refined fix reports it. */

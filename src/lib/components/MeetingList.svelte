@@ -1,10 +1,10 @@
 <script lang="ts">
   import { SvelteSet } from 'svelte/reactivity';
-  import { aggregatorFormatNames } from '$lib/api/formats';
-  import { i18n, t } from '$lib/i18n/index.svelte';
-  import { ALL_DAYS, decorateMeetings, filterMeetings, groupByDay, isToday, WEEKDAY_KEYS } from '$lib/meetings/list';
-  import { format12Hour } from '$lib/meetings/time';
-  import type { RawMeeting } from '$lib/types';
+  import { aggregatorFormatNames } from '#lib/api/formats';
+  import { i18n, t } from '#lib/i18n/index.svelte';
+  import { ALL_DAYS, decorateMeetings, filterMeetings, groupByDay, isToday, WEEKDAY_KEYS } from '#lib/meetings/list';
+  import { format12Hour } from '#lib/meetings/time';
+  import type { RawMeeting } from '#lib/types';
   import Disclosure from './Disclosure.svelte';
   import HourRange from './HourRange.svelte';
   import MeetingCard from './MeetingCard.svelte';

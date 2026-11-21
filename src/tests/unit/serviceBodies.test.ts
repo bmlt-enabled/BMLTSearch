@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildServiceBodyTree, SEARCH_LIMIT, searchServiceBodies, serviceBodyNames } from '$lib/serviceBodies';
-import type { RawServiceBody } from '$lib/types';
+import { buildServiceBodyTree, SEARCH_LIMIT, searchServiceBodies, serviceBodyNames } from '#lib/serviceBodies';
+import type { RawServiceBody } from '#lib/types';
 
 function body(id: string, parent: string, name: string, type = 'RS'): RawServiceBody {
   return { id, parent_id: parent, name, type };

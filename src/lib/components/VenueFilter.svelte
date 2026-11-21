@@ -1,7 +1,7 @@
 <script lang="ts">
   import { MapPin, Monitor } from '@lucide/svelte';
-  import { t } from '$lib/i18n/index.svelte';
-  import { MEETING_MODES, MODE_LABEL_KEYS, type MeetingMode } from '$lib/meetings/venue';
+  import { t } from '#lib/i18n/index.svelte';
+  import { MEETING_MODES, MODE_LABEL_KEYS, type MeetingMode } from '#lib/meetings/venue';
 
   interface Props {
     /** Currently selected modes. Both selected means "no filter". */

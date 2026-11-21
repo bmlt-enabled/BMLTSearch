@@ -1,6 +1,6 @@
 <script lang="ts">
   import { fade } from 'svelte/transition';
-  import { loading } from '$lib/stores/loading.svelte';
+  import { loading } from '#lib/stores/loading.svelte';
   import Spinner from './Spinner.svelte';
 </script>
 

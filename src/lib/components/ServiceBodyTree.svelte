@@ -1,8 +1,8 @@
 <script lang="ts">
   import { ChevronRight } from '@lucide/svelte';
   import { SvelteMap } from 'svelte/reactivity';
-  import { serviceBodyHasOwnMeetings } from '$lib/api/bmlt';
-  import type { ServiceBodyNode } from '$lib/types';
+  import { serviceBodyHasOwnMeetings } from '#lib/api/bmlt';
+  import type { ServiceBodyNode } from '#lib/types';
   import Disclosure from './Disclosure.svelte';
   // Self-import: this component renders itself for each level of the tree.
   import ServiceBodyTree from './ServiceBodyTree.svelte';

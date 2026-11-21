@@ -19,13 +19,13 @@ const mocks = vi.hoisted(() => ({
   mapKey: vi.fn<() => string>()
 }));
 
-vi.mock('$lib/native', () => ({ platform: mocks.platform, isNative: () => mocks.platform() !== 'web' }));
+vi.mock('#lib/native', () => ({ platform: mocks.platform, isNative: () => mocks.platform() !== 'web' }));
 vi.mock('capacitor-plugin-apple-maps', () => ({ reverseGeocode: mocks.appleReverse, geocode: mocks.appleForward }));
-vi.mock('$lib/maps/rest', () => ({ reverseGeocode: mocks.restReverse, forwardGeocode: mocks.restForward }));
-vi.mock('$lib/maps/keys', () => ({ mapKey: mocks.mapKey }));
-vi.mock('$lib/maps/mapkit', () => ({ loadMapKit: vi.fn().mockRejectedValue(new Error('no MapKit in tests')), mapKitConfigured: () => false }));
+vi.mock('#lib/maps/rest', () => ({ reverseGeocode: mocks.restReverse, forwardGeocode: mocks.restForward }));
+vi.mock('#lib/maps/keys', () => ({ mapKey: mocks.mapKey }));
+vi.mock('#lib/maps/mapkit', () => ({ loadMapKit: vi.fn().mockRejectedValue(new Error('no MapKit in tests')), mapKitConfigured: () => false }));
 
-const { forwardGeocode, geocodingAvailable, reverseGeocode } = await import('$lib/api/geocode');
+const { forwardGeocode, geocodingAvailable, reverseGeocode } = await import('#lib/api/geocode');
 
 beforeEach(() => {
   vi.clearAllMocks();

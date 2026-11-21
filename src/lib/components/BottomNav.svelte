@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { t } from '$lib/i18n/index.svelte';
-  import { BOTTOM_NAV } from '$lib/nav';
+  import { t } from '#lib/i18n/index.svelte';
+  import { BOTTOM_NAV } from '#lib/nav';
 
   function isActive(href: string): boolean {
     const path = page.url.pathname.replace(/\/+$/, '') || '/';
@@ -16,7 +16,7 @@
     {#each BOTTOM_NAV as item (item.href)}
       {@const Icon = item.icon}
       {@const active = isActive(item.href)}
-      <!-- eslint-disable svelte/no-navigation-without-resolve -- every href in BOTTOM_NAV is already built with resolve() in $lib/nav.ts; the rule only recognises a literal resolve() at the call site. -->
+      <!-- eslint-disable svelte/no-navigation-without-resolve -- every href in BOTTOM_NAV is already built with resolve() in #lib/nav.ts; the rule only recognises a literal resolve() at the call site. -->
       <a
         href={item.href}
         aria-current={active ? 'page' : undefined}

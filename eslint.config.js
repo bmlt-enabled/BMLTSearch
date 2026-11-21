@@ -3,6 +3,12 @@ import ts from 'typescript-eslint';
 import svelte from 'eslint-plugin-svelte';
 import prettier from 'eslint-config-prettier';
 import globals from 'globals';
+import { loadConfig } from '@sveltejs/load-config';
+
+// The SvelteKit config is inline in vite.config.ts (no svelte.config.js), so
+// eslint-plugin-svelte can no longer find it on its own. load-config reads it
+// and hands it to the Svelte parser below.
+const svelteConfig = (await loadConfig('./', { traverse: false }))?.config;
 
 export default ts.config(
   js.configs.recommended,
@@ -31,7 +37,8 @@ export default ts.config(
       parserOptions: {
         projectService: true,
         extraFileExtensions: ['.svelte'],
-        parser: ts.parser
+        parser: ts.parser,
+        svelteConfig
       }
     }
   },

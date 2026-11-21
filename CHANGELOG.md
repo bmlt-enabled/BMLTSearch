@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.1.4 November 21, 2026)
+
+- Update dependencies.
+
 ## 6.1.3 October 3, 2026)
 
 - Fix back button.

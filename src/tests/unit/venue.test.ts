@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isMeetingMode, MAP_VENUE_TYPES, MEETING_MODES, venueTypesParam } from '$lib/meetings/venue';
+import { isMeetingMode, MAP_VENUE_TYPES, MEETING_MODES, venueTypesParam } from '#lib/meetings/venue';
 
 describe('venueTypesParam', () => {
   /**

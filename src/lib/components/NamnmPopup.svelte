@@ -9,9 +9,9 @@
 
 <script lang="ts">
   import { onMount } from 'svelte';
-  import Modal from '$lib/components/Modal.svelte';
-  import { t } from '$lib/i18n/index.svelte';
-  import { openNamnmListing } from '$lib/native';
+  import Modal from '#lib/components/Modal.svelte';
+  import { t } from '#lib/i18n/index.svelte';
+  import { openNamnmListing } from '#lib/native';
 
   let open = $state(false);
 

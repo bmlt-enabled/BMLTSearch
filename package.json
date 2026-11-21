@@ -1,12 +1,15 @@
 {
   "name": "bmlt-search",
   "private": true,
-  "version": "6.1.3",
+  "version": "6.1.4",
   "license": "MIT",
   "type": "module",
   "author": "BMLT Enabled",
   "homepage": "https://app.bmlt.app/",
   "description": "Cross-platform NA meeting search built on the BMLT, in SvelteKit + Capacitor.",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
     "#Core": "Web development and build",
     "dev": "vite dev",
@@ -54,21 +57,22 @@
   "devDependencies": {
     "@capacitor/cli": "^8.5.0",
     "@eslint/js": "^10.0.1",
-    "@sveltejs/adapter-static": "^3.0.10",
-    "@sveltejs/kit": "^2.70.3",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.4.0",
+    "@sveltejs/load-config": "^0.2.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.0",
     "@tailwindcss/vite": "^4.3.3",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/svelte": "^5.4.2",
     "@testing-library/user-event": "^14.6.6",
     "@types/google.maps": "^3.66.0",
-    "@vite-pwa/sveltekit": "^1.1.0",
-    "@vitest/coverage-v8": "^4.1.11",
+    "@vite-pwa/sveltekit": "^2.0.4",
+    "@vitest/coverage-v8": "^5.1.1",
     "eslint": "^10.9.1",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-svelte": "^3.23.0",
     "globals": "^17.11.0",
-    "jsdom": "^30.0.1",
+    "jsdom": "^31.0.1",
     "npm-run-all": "^4.1.5",
     "prettier": "^3.9.6",
     "prettier-plugin-svelte": "^4.1.1",
@@ -80,8 +84,8 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.68.0",
     "vite": "^8.2.2",
-    "vite-plugin-pwa": "^1.3.0",
-    "vitest": "^4.1.10"
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.1"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.0",
@@ -95,6 +99,6 @@
     "@capacitor/splash-screen": "^8.0.2",
     "@capacitor/status-bar": "^8.0.3",
     "@lucide/svelte": "^1.37.0",
-    "capacitor-plugin-apple-maps": "^0.5.4"
+    "capacitor-plugin-apple-maps": "^1.0.0"
   }
 }

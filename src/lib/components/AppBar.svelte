@@ -1,7 +1,7 @@
 <script lang="ts">
   import { ArrowLeft, Menu } from '@lucide/svelte';
   import type { Snippet } from 'svelte';
-  import { t } from '$lib/i18n/index.svelte';
+  import { t } from '#lib/i18n/index.svelte';
 
   interface Props {
     title: string;

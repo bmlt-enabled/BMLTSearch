@@ -1,6 +1,6 @@
 <script lang="ts">
   import { TriangleAlert } from '@lucide/svelte';
-  import { t } from '$lib/i18n/index.svelte';
+  import { t } from '#lib/i18n/index.svelte';
 
   interface Props {
     message?: string;

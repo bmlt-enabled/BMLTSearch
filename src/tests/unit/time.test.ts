@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { endLabel, format12Hour, format24Hour, formatClock, hourOf, startLabel, toMinutes } from '$lib/meetings/time';
+import { endLabel, format12Hour, format24Hour, formatClock, hourOf, startLabel, toMinutes } from '#lib/meetings/time';
 
 describe('toMinutes', () => {
   it('parses the HH:MM:SS the root servers send', () => {

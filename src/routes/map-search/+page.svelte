@@ -17,32 +17,32 @@
    * already existed. This route is its own chunk, so importing here costs
    * nothing elsewhere.
    */
-  import { createMap as createNativeMap, mapElementTag, usesAppleMaps, usesMapKitJs, type MapHandle, type MarkerClickData } from '$lib/maps/provider';
-  import { mapKitConfigured, onMapsAuthFailure } from '$lib/maps/mapkit';
+  import { createMap as createNativeMap, mapElementTag, usesAppleMaps, usesMapKitJs, type MapHandle, type MarkerClickData } from '#lib/maps/provider';
+  import { mapKitConfigured, onMapsAuthFailure } from '#lib/maps/mapkit';
   import { RotateCw, Search, X } from '@lucide/svelte';
   import { onMount } from 'svelte';
   import { pushState } from '$app/navigation';
   import { page } from '$app/state';
-  import { meetingsByIds, meetingsWithinRadius } from '$lib/api/bmlt';
-  import { recallArea, recallPin, rememberArea, rememberPin } from '$lib/meetings/map-cache';
-  import { forwardGeocode } from '$lib/api/geocode';
-  import AppBar from '$lib/components/AppBar.svelte';
-  import ErrorState from '$lib/components/ErrorState.svelte';
-  import MeetingList from '$lib/components/MeetingList.svelte';
-  import Modal from '$lib/components/Modal.svelte';
-  import Spinner from '$lib/components/Spinner.svelte';
-  import { distanceKm, type LatLng } from '$lib/geo';
-  import { i18n, t } from '$lib/i18n/index.svelte';
-  import { currentPosition } from '$lib/location';
-  import { mapKey } from '$lib/maps/keys';
-  import { MAP_VENUE_TYPES } from '$lib/meetings/venue';
-  import { platform } from '$lib/native';
-  import { newSessionToken, placeLocation, suggestPlaces, type PlaceSuggestion, type PlacesSession, type SearchBias } from '$lib/maps/places';
-  import { buildMarkers, iconFor } from '$lib/maps/markers';
-  import { loading } from '$lib/stores/loading.svelte';
-  import { settings } from '$lib/stores/settings.svelte';
-  import { drawer } from '$lib/stores/ui.svelte';
-  import type { RawMeeting } from '$lib/types';
+  import { meetingsByIds, meetingsWithinRadius } from '#lib/api/bmlt';
+  import { recallArea, recallPin, rememberArea, rememberPin } from '#lib/meetings/map-cache';
+  import { forwardGeocode } from '#lib/api/geocode';
+  import AppBar from '#lib/components/AppBar.svelte';
+  import ErrorState from '#lib/components/ErrorState.svelte';
+  import MeetingList from '#lib/components/MeetingList.svelte';
+  import Modal from '#lib/components/Modal.svelte';
+  import Spinner from '#lib/components/Spinner.svelte';
+  import { distanceKm, type LatLng } from '#lib/geo';
+  import { i18n, t } from '#lib/i18n/index.svelte';
+  import { currentPosition } from '#lib/location';
+  import { mapKey } from '#lib/maps/keys';
+  import { MAP_VENUE_TYPES } from '#lib/meetings/venue';
+  import { platform } from '#lib/native';
+  import { newSessionToken, placeLocation, suggestPlaces, type PlaceSuggestion, type PlacesSession, type SearchBias } from '#lib/maps/places';
+  import { buildMarkers, iconFor } from '#lib/maps/markers';
+  import { loading } from '#lib/stores/loading.svelte';
+  import { settings } from '#lib/stores/settings.svelte';
+  import { drawer } from '#lib/stores/ui.svelte';
+  import type { RawMeeting } from '#lib/types';
 
   /** Where the map opens when there is no stored location and no device fix. */
   const FALLBACK_CENTRE: LatLng = { lat: 34.2359855, lng: -118.5656689 };

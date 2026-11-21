@@ -37,7 +37,8 @@ necessary but not sufficient — see the native sections below.
 
 **Svelte 5 runes only.** `$state`, `$derived`, `$props`, `$effect`. No stores, no
 `export let`, no `svelte:self` (components import themselves). Runes mode is
-forced in `svelte.config.js`.
+forced in the inline SvelteKit config in `vite.config.ts` (SvelteKit 3 removed
+the separate `svelte.config.js`; the config now lives in the `withPwa()` call).
 
 **Prefer `$derived` to `$effect`.** An effect that seeds state on first render
 only fires when its dependencies change _after_ mount, which silently does

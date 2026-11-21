@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import en from '$lib/i18n/locales/en.json';
-import da from '$lib/i18n/locales/da.json';
-import es from '$lib/i18n/locales/es.json';
-import fa from '$lib/i18n/locales/fa.json';
-import fr from '$lib/i18n/locales/fr.json';
+import en from '#lib/i18n/locales/en.json';
+import da from '#lib/i18n/locales/da.json';
+import es from '#lib/i18n/locales/es.json';
+import fa from '#lib/i18n/locales/fa.json';
+import fr from '#lib/i18n/locales/fr.json';
 // Aliased: the Italian locale code collides with vitest's `it`.
-import italian from '$lib/i18n/locales/it.json';
-import pl from '$lib/i18n/locales/pl.json';
-import pt from '$lib/i18n/locales/pt.json';
-import ru from '$lib/i18n/locales/ru.json';
-import { i18n, isLocaleCode, LOCALES } from '$lib/i18n/index.svelte';
+import italian from '#lib/i18n/locales/it.json';
+import pl from '#lib/i18n/locales/pl.json';
+import pt from '#lib/i18n/locales/pt.json';
+import ru from '#lib/i18n/locales/ru.json';
+import { i18n, isLocaleCode, LOCALES } from '#lib/i18n/index.svelte';
 
 const DICTIONARIES: Record<string, Record<string, string>> = { en, da, es, fa, fr, it: italian, pl, pt, ru };
 

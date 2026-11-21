@@ -1,9 +1,9 @@
 <script lang="ts">
   import { fade, fly } from 'svelte/transition';
   import { page } from '$app/state';
-  import { t } from '$lib/i18n/index.svelte';
-  import { i18n } from '$lib/i18n/index.svelte';
-  import { NAV_ITEMS } from '$lib/nav';
+  import { t } from '#lib/i18n/index.svelte';
+  import { i18n } from '#lib/i18n/index.svelte';
+  import { NAV_ITEMS } from '#lib/nav';
 
   interface Props {
     open: boolean;
@@ -41,7 +41,7 @@
         {@const Icon = item.icon}
         {@const active = isActive(item.href)}
         <li class:border-border={item.dividerBefore} class:mt-2={item.dividerBefore} class:border-t={item.dividerBefore} class:pt-2={item.dividerBefore}>
-          <!-- eslint-disable svelte/no-navigation-without-resolve -- every href in NAV_ITEMS is already built with resolve() in $lib/nav.ts; the rule only recognises a literal resolve() at the call site. -->
+          <!-- eslint-disable svelte/no-navigation-without-resolve -- every href in NAV_ITEMS is already built with resolve() in #lib/nav.ts; the rule only recognises a literal resolve() at the call site. -->
           <a
             href={item.href}
             onclick={onclose}

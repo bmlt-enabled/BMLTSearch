@@ -4,9 +4,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 // `platform()` decides which identity headers apply, so it is the one thing
 // mocked here. Everything else is the real module.
 const platform = vi.hoisted(() => vi.fn<() => 'ios' | 'android' | 'web'>());
-vi.mock('$lib/native', () => ({ platform, isNative: () => platform() !== 'web' }));
+vi.mock('#lib/native', () => ({ platform, isNative: () => platform() !== 'web' }));
 
-const { APP_ID, appIdentityHeaders, canAuthenticateNatively } = await import('$lib/maps/identity');
+const { APP_ID, appIdentityHeaders, canAuthenticateNatively } = await import('#lib/maps/identity');
 
 beforeEach(() => {
   platform.mockReset();

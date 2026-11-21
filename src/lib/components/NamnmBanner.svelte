@@ -1,7 +1,7 @@
 <script lang="ts">
   import { X } from '@lucide/svelte';
-  import { t } from '$lib/i18n/index.svelte';
-  import { openNamnmListing } from '$lib/native';
+  import { t } from '#lib/i18n/index.svelte';
+  import { openNamnmListing } from '#lib/native';
 
   interface Props {
     class?: string;

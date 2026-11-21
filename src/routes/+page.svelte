@@ -1,9 +1,9 @@
 <script lang="ts">
-  import AppBar from '$lib/components/AppBar.svelte';
-  import NamnmPopup from '$lib/components/NamnmPopup.svelte';
-  import { t } from '$lib/i18n/index.svelte';
-  import { BOTTOM_NAV } from '$lib/nav';
-  import { drawer } from '$lib/stores/ui.svelte';
+  import AppBar from '#lib/components/AppBar.svelte';
+  import NamnmPopup from '#lib/components/NamnmPopup.svelte';
+  import { t } from '#lib/i18n/index.svelte';
+  import { BOTTOM_NAV } from '#lib/nav';
+  import { drawer } from '#lib/stores/ui.svelte';
 </script>
 
 <svelte:head><title>{t('HOME_TITLE')}</title></svelte:head>
@@ -24,7 +24,7 @@
 <nav class="grid grid-cols-2 gap-3 p-4" aria-label={t('MENU')}>
   {#each BOTTOM_NAV as item (item.href)}
     {@const Icon = item.icon}
-    <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- every href in BOTTOM_NAV is built with resolve() in $lib/nav.ts; the rule only recognises a literal call site. -->
+    <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- every href in BOTTOM_NAV is built with resolve() in #lib/nav.ts; the rule only recognises a literal call site. -->
     <a href={item.href} class="focusable border-border bg-surface-raised hover:border-bmlt flex flex-col items-center gap-2 rounded-xl border p-5 text-center transition-colors">
       <span class="text-bmlt"><Icon size={26} aria-hidden="true" /></span>
       <span class="text-text text-sm font-semibold">{t(item.labelKey)}</span>

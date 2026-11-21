@@ -1,14 +1,19 @@
 /// <reference types="vitest/config" />
 
 import { execSync } from 'node:child_process';
-import { sveltekit } from '@sveltejs/kit/vite';
-import { SvelteKitPWA } from '@vite-pwa/sveltekit';
+import adapter from '@sveltejs/adapter-static';
+import { withPwa } from '@vite-pwa/sveltekit';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { svelteTesting } from '@testing-library/svelte/vite';
 import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 
-// Kit options (adapter, paths, runes) live in svelte.config.js — see the note
-// there for why they can't be inline here.
+// @vite-pwa/sveltekit v2 takes the SvelteKit config as the first argument to
+// withPwa() and wraps the adapter so the service worker is built after the
+// static adapter has written the prerendered HTML. That means the Kit options
+// (adapter, paths, runes, preprocess) live here rather than in a separate
+// svelte.config.js — tooling that still expects a config file (svelte-kit sync,
+// svelte-check, eslint-plugin-svelte) reads this one via @sveltejs/load-config.
 
 /**
  * The commit this bundle was built from.
@@ -86,54 +91,78 @@ export default defineConfig({
   },
   plugins: [
     tailwindcss(),
-    sveltekit(),
-    // SvelteKitPWA rather than plain VitePWA: the static adapter writes the
-    // prerendered HTML after Vite's build finishes, so a plain Workbox glob runs
-    // too early and precaches zero HTML — leaving the app broken offline. This
-    // integration hooks the adapter's output instead.
-    SvelteKitPWA({
-      registerType: 'autoUpdate',
-      // Registration happens in src/lib/pwa.ts so it can be skipped inside the
-      // Capacitor shell, where a service worker only adds a stale-cache risk.
-      injectRegister: null,
-      manifestFilename: 'manifest.json',
-      includeAssets: ['icon-192.png', 'icon-512.png', 'apple-touch-icon.png'],
-      manifest: {
-        name: 'BMLT Search',
-        short_name: 'BMLT Search',
-        description: 'Find Narcotics Anonymous meetings worldwide, in person and online.',
-        theme_color: '#0a61ad',
-        background_color: '#0a61ad',
-        display: 'standalone',
-        orientation: 'portrait',
-        start_url: '/',
-        scope: '/',
-        categories: ['health', 'lifestyle', 'utilities'],
-        icons: [
-          { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
-        ]
+    // withPwa(kitConfig, pwaOptions) is @vite-pwa/sveltekit v2's replacement for
+    // the old SvelteKitPWA() plugin: it wraps SvelteKit's own Vite plugin so the
+    // static adapter writes the prerendered HTML *before* Workbox globs it. A
+    // plain VitePWA runs too early and precaches zero HTML, leaving the app
+    // broken offline.
+    withPwa(
+      {
+        // Capacitor ships a static bundle inside the native webview — there is
+        // no server at runtime, so every route is prerendered to its own file.
+        // No fallback: it would overwrite the prerendered index.html with an
+        // empty shell, and with every route prerendered there is nothing to fall
+        // back to.
+        adapter: adapter(),
+        // Native webviews load from capacitor:// (iOS) or http://localhost
+        // (Android); absolute asset paths break there, so keep everything relative.
+        paths: { relative: true },
+        // No `alias` here: SvelteKit 3 removed the built-in $lib alias and then
+        // deprecated `config.alias` itself, steering projects to Node's `#lib`
+        // subpath imports (declared in package.json's `imports` field). The
+        // source uses `#lib/...`, which Vite and the type checker both resolve
+        // from that one declaration — no framework alias needed.
+        preprocess: vitePreprocess(),
+        // Force runes mode for the project, except for libraries. Can be removed in svelte 6.
+        compilerOptions: { runes: true }
       },
-      workbox: {
-        cleanupOutdatedCaches: true,
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        // Any navigation that misses the precache falls back to the app shell,
-        // which is what makes a client-routed SPA work offline.
-        navigateFallback: '/',
-        runtimeCaching: [
-          {
-            // Meeting data must never come from a cache: a stale meeting sends
-            // someone to a room that isn't open. The BMLT roots and the map
-            // service hosts (Google APIs, Apple MapKit) are network-only.
-            urlPattern: ({ url }: { url: URL }) =>
-              url.hostname === 'aggregator.bmltenabled.org' || url.hostname === 'bmlt.virtual-na.org' || url.hostname.endsWith('googleapis.com') || url.hostname.endsWith('apple-mapkit.com'),
-            handler: 'NetworkOnly'
-          }
-        ]
-      },
-      devOptions: { enabled: false }
-    }),
+      {
+        registerType: 'autoUpdate',
+        // Registration happens in src/lib/pwa.ts so it can be skipped inside the
+        // Capacitor shell, where a service worker only adds a stale-cache risk.
+        injectRegister: null,
+        manifestFilename: 'manifest.json',
+        // No includeAssets: the v2 integration already precaches the static/
+        // icons, so listing them here only duplicates the precache entries.
+        manifest: {
+          name: 'BMLT Search',
+          short_name: 'BMLT Search',
+          description: 'Find Narcotics Anonymous meetings worldwide, in person and online.',
+          theme_color: '#0a61ad',
+          background_color: '#0a61ad',
+          display: 'standalone',
+          orientation: 'portrait',
+          start_url: '/',
+          scope: '/',
+          categories: ['health', 'lifestyle', 'utilities'],
+          icons: [
+            { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+          ]
+        },
+        // generateSW is v2's name for the old `workbox` option. No globPatterns:
+        // the v2 SvelteKit integration already precaches the built assets and
+        // prerendered pages, so adding our own glob only duplicates every entry.
+        generateSW: {
+          cleanupOutdatedCaches: true,
+          // Any navigation that misses the precache falls back to the app shell,
+          // which is what makes a client-routed SPA work offline.
+          navigateFallback: '/',
+          runtimeCaching: [
+            {
+              // Meeting data must never come from a cache: a stale meeting sends
+              // someone to a room that isn't open. The BMLT roots and the map
+              // service hosts (Google APIs, Apple MapKit) are network-only.
+              urlPattern: ({ url }: { url: URL }) =>
+                url.hostname === 'aggregator.bmltenabled.org' || url.hostname === 'bmlt.virtual-na.org' || url.hostname.endsWith('googleapis.com') || url.hostname.endsWith('apple-mapkit.com'),
+              handler: 'NetworkOnly'
+            }
+          ]
+        },
+        devOptions: { enabled: false }
+      }
+    ),
     svelteTesting()
   ],
   test: {

@@ -1,10 +1,10 @@
 import { CapacitorHttp } from '@capacitor/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { meetingsByIds, meetingsByServiceBody, meetingsWithinRadius, nearestMeetings, singleNearestMeeting } from '$lib/api/bmlt';
-import { clearFormats, formatName, reloadFormats, rememberFormats } from '$lib/api/format-cache';
-import { aggregatorFormatNames, resetFormatCaches } from '$lib/api/formats';
-import { getMeetingsWithFormats } from '$lib/api/http';
-import type { RawFormat, RawMeeting } from '$lib/types';
+import { meetingsByIds, meetingsByServiceBody, meetingsWithinRadius, nearestMeetings, singleNearestMeeting } from '#lib/api/bmlt';
+import { clearFormats, formatName, reloadFormats, rememberFormats } from '#lib/api/format-cache';
+import { aggregatorFormatNames, resetFormatCaches } from '#lib/api/formats';
+import { getMeetingsWithFormats } from '#lib/api/http';
+import type { RawFormat, RawMeeting } from '#lib/types';
 
 /*
   Format names without a GetFormats request behind every list.

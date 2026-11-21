@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { distanceKm, coordinateKey, isValidLatLng } from '$lib/geo';
-import { buildMarkers, iconFor, SHARED_ICON, SINGLE_ICON } from '$lib/maps/markers';
-import type { RawMeeting } from '$lib/types';
+import { distanceKm, coordinateKey, isValidLatLng } from '#lib/geo';
+import { buildMarkers, iconFor, SHARED_ICON, SINGLE_ICON } from '#lib/maps/markers';
+import type { RawMeeting } from '#lib/types';
 
 function at(id: string, lat: string, lng: string): RawMeeting {
   return { id_bigint: id, latitude: lat, longitude: lng, weekday_tinyint: '1', start_time: '19:00' };

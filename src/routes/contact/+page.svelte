@@ -1,9 +1,9 @@
 <script lang="ts">
   import { BookOpen, Bug, Mail, Monitor, Users, Globe } from '@lucide/svelte';
-  import AppBar from '$lib/components/AppBar.svelte';
-  import { t } from '$lib/i18n/index.svelte';
-  import { openExternal } from '$lib/native';
-  import { drawer } from '$lib/stores/ui.svelte';
+  import AppBar from '#lib/components/AppBar.svelte';
+  import { t } from '#lib/i18n/index.svelte';
+  import { openExternal } from '#lib/native';
+  import { drawer } from '#lib/stores/ui.svelte';
 
   /*
     Two groups, because they answer different questions. The first is for

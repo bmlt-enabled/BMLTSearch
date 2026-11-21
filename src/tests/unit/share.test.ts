@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { addressLines, addressSummary, hasCoordinates, tidyDelimiter } from '$lib/meetings/address';
-import { decorateMeetings } from '$lib/meetings/list';
-import { sharePayload, shareText, shareUrl } from '$lib/meetings/share';
-import type { Meeting, RawMeeting } from '$lib/types';
+import { addressLines, addressSummary, hasCoordinates, tidyDelimiter } from '#lib/meetings/address';
+import { decorateMeetings } from '#lib/meetings/list';
+import { sharePayload, shareText, shareUrl } from '#lib/meetings/share';
+import type { Meeting, RawMeeting } from '#lib/types';
 
 function decorate(raw: Partial<RawMeeting>): Meeting {
   return decorateMeetings(
